@@ -11,9 +11,10 @@ Static website for Cannis Rojo Production (Tampa, FL). Services, membership, ses
 | Piece | Runs on | Notes |
 |---|---|---|
 | The site | GitHub Pages | Deploys from `main`, repo root. Custom domain set in Settings → Pages. |
-| Studio Session calendar | GoHighLevel | ID 6wA6t9G7vauPRiIvmwSR. 60-minute slots, 6pm–11pm daily. |
-| Mobile Session calendar | GoHighLevel | ID IwoO2bC3MOPxoa8rOJ8E. Same hours. |
+| Studio Session calendar | GoHighLevel | ID 6wA6t9G7vauPRiIvmwSR. 60-minute slots, 6pm–11pm daily. Charges $45 upfront via Stripe. |
+| Mobile Session calendar | GoHighLevel | ID IwoO2bC3MOPxoa8rOJ8E. Same hours. Charges $60 upfront via Stripe. |
 | Member Session calendar | GoHighLevel | ID YTojuXKGGWagILvZah4F. Not on the site; send members the link. |
+| Membership checkout | GoHighLevel payment link | ID 6b19cac447ce8354eedcc01b. $300/month or $69.23/week, buyer picks. Stripe (live). |
 | Contact form | GoHighLevel | "Studio Inquiry", ID 4SjIXNN5GeWH5dBghIBS. Submissions land in the CRM. |
 | Text / email buttons | Direct links | Footer: text (787) 361-8054, email jaesteva00@gmail.com. |
 | DNS | GoDaddy | A records to 185.199.108-111.153, `www` CNAME to `glpxstudio-prog.github.io`. |
@@ -37,9 +38,7 @@ Membership includes 8 hours of recording, an exclusive beat, a full mix and a ma
 
 | What | How |
 |---|---|
-| Connect Stripe | In the Cannis Rojo sub-account: Payments → Integrations → Stripe. Needs Cannis's Stripe login. |
-| Take payment at booking | After Stripe: turn on payments for Studio ($45) and Mobile ($60) in each calendar's settings. Leave Member Session free. |
-| Membership payment link | After Stripe: Payments → Payment Links, $300/month and $69.23/week, then replace the membership button's `href="#contact"` in `index.html`. |
+| Cannis's login | He signs in at app.gohighlevel.com with "Forgot password" and jaesteva00@gmail.com to set his password. |
 
 ---
 
