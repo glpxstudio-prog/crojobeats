@@ -860,3 +860,9 @@ body.player-open{ padding-bottom:66px; }
 .reach{ display:flex; flex-direction:column; gap:10px; padding:28px; border:1px solid var(--line-soft); border-radius:16px; background:var(--surface); align-self:start; }
 .reach__title{ margin:0; font-weight:700; font-size:1.1rem; }
 .reach__sub{ margin:0 0 8px; color:var(--muted); font-size:.92rem; }
+
+/* ── Footer text / email buttons ────────────────────────────────────────── */
+.footer__cta{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin:32px 0; padding:24px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.footer__cta p{ margin:0; font-weight:600; font-size:1.05rem; }
+.footer__btns{ display:flex; flex-wrap:wrap; gap:10px; }
+@media (max-width:640px){ .footer__btns{ width:100%; } .footer__btns .btn{ flex:1; } }
