@@ -1,6 +1,6 @@
 # Cannis Rojo Production — cannisrojo.com
 
-Static website for Cannis Rojo Production (Tampa, FL). Services, membership and contact, hosted free on GitHub Pages. No beat store, no booking calendar and no GoHighLevel: people reach Cannis directly by call, text, email or Instagram.
+Static website for Cannis Rojo Production (Tampa, FL). Services, membership, session booking and contact, hosted free on GitHub Pages, with bookings and the CRM running through GoHighLevel (sub-account "Cannis Rojo Production", location ID ymEslCseJ9AwYe4uxRsq). No beat store.
 
 **Live:** https://cannisrojo.com/
 
@@ -11,8 +11,11 @@ Static website for Cannis Rojo Production (Tampa, FL). Services, membership and 
 | Piece | Runs on | Notes |
 |---|---|---|
 | The site | GitHub Pages | Deploys from `main`, repo root. Custom domain set in Settings → Pages. |
-| Contact | Direct links | Call, text, email and Instagram DM buttons in the Contact section. |
-| Membership | Contact for now | "Ask about the membership" goes to Contact. Swap in a Stripe Payment Link when one exists. |
+| Studio Session calendar | GoHighLevel | ID 6wA6t9G7vauPRiIvmwSR. 60-minute slots, 6pm–11pm daily. |
+| Mobile Session calendar | GoHighLevel | ID IwoO2bC3MOPxoa8rOJ8E. Same hours. |
+| Member Session calendar | GoHighLevel | ID YTojuXKGGWagILvZah4F. Not on the site; send members the link. |
+| Contact form | GoHighLevel | "Studio Inquiry", ID 4SjIXNN5GeWH5dBghIBS. Submissions land in the CRM. |
+| Text / email buttons | Direct links | Footer: text (787) 361-8054, email jaesteva00@gmail.com. |
 | DNS | GoDaddy | A records to 185.199.108-111.153, `www` CNAME to `glpxstudio-prog.github.io`. |
 
 ---
@@ -34,7 +37,9 @@ Membership includes 8 hours of recording, an exclusive beat, a full mix and a ma
 
 | What | How |
 |---|---|
-| Membership payments | In Stripe: Payment Links → New, add $300/month and $69.23/week recurring prices, then point the membership button in `index.html` at the link. |
+| Connect Stripe | In the Cannis Rojo sub-account: Payments → Integrations → Stripe. Needs Cannis's Stripe login. |
+| Take payment at booking | After Stripe: turn on payments for Studio ($45) and Mobile ($60) in each calendar's settings. Leave Member Session free. |
+| Membership payment link | After Stripe: Payments → Payment Links, $300/month and $69.23/week, then replace the membership button's `href="#contact"` in `index.html`. |
 
 ---
 
@@ -45,7 +50,7 @@ Membership includes 8 hours of recording, an exclusive beat, a full mix and a ma
 | `index.html` | The page. |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `assets/css/styles.css` | Brand colors live at the top under `:root`. |
-| `assets/js/main.js` | Mobile nav and footer year. |
+| `assets/js/main.js` | Mobile nav, footer year, studio/mobile calendar switch. |
 | `assets/banner.jpg` | Hero artwork, with the wordmark baked in. |
 | `assets/logo-mark.png` | CR monogram, used in the nav and footer. |
 | `assets/logo-wordmark.png` | Full wordmark, referenced in the schema.org data. |
@@ -56,5 +61,7 @@ Membership includes 8 hours of recording, an exclusive beat, a full mix and a ma
 ## Editing notes
 
 Brand colors are CSS variables at the top of `styles.css` under `:root`.
+
+The `.calendar iframe` rules use `!important` on purpose. GoHighLevel's `form_embed.js` sets inline styles that hide the booking widget, so removing those rules makes the calendar disappear.
 
 `styles.css` is loaded with a `?v=N` query string. **Bump that number whenever you change the CSS**, otherwise the GitHub Pages CDN serves the old file for hours.

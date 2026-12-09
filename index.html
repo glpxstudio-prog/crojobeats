@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cannis Rojo Production | Music Production, Recording, Mixing &amp; Mastering in Tampa, FL</title>
-<meta name="description" content="Cannis Rojo Production is a full-service music studio in Tampa, FL, also serving Orlando and happy to travel. Recording $45/hr in studio or $60/hr mobile, mix and master $200, and a $300 monthly membership. Get in touch to book a session.">
+<meta name="description" content="Cannis Rojo Production is a full-service music studio in Tampa, FL, also serving Orlando and happy to travel. Recording $45/hr in studio or $60/hr mobile, mix and master $200, and a $300 monthly membership. Book a session online.">
 <link rel="canonical" href="https://cannisrojo.com/">
 
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=13">
+<link rel="stylesheet" href="assets/css/styles.css?v=14">
 
 <script type="application/ld+json">
 {
@@ -55,8 +55,9 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#membership">Membership</a>
+      <a href="#booking">Book</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn--sm btn--primary" href="#contact">Book a session</a>
+      <a class="btn btn--sm btn--primary" href="#booking">Book a session</a>
     </nav>
     <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -89,7 +90,7 @@
       </p>
 
       <div class="hero__cta">
-        <a class="btn btn--primary" href="#contact">Book a session</a>
+        <a class="btn btn--primary" href="#booking">Book a session</a>
         <a class="btn btn--ghost" href="#services">See the services</a>
       </div>
 
@@ -224,7 +225,7 @@
               <div><dt>Where</dt><dd>Tampa, Florida<br><span>Orlando and beyond · happy to travel</span></dd></div>
               <div><dt>Sessions</dt><dd>60-minute blocks<br><span>In studio, or mobile at your location</span></dd></div>
             </dl>
-            <a class="btn btn--ghost btn--full" href="#contact">Book a session</a>
+            <a class="btn btn--ghost btn--full" href="#booking">Book a session</a>
           </div>
         </aside>
       </div>
@@ -268,29 +269,6 @@
           </div>
         </li>
       </ol>
-      <!-- How a session actually runs. -->
-      <ol class="flow">
-        <li>
-          <span class="flow__step">Step 01</span>
-          <h3>Reach out</h3>
-          <p>Call, text or send the form below. We set the time together and confirm it with you.</p>
-        </li>
-        <li>
-          <span class="flow__step">Step 02</span>
-          <h3>Track it</h3>
-          <p>An engineer in the room with you. Comping, tuning and vocal production as you go.</p>
-        </li>
-        <li>
-          <span class="flow__step">Step 03</span>
-          <h3>Mix and master</h3>
-          <p>Two revision rounds standard, then a master that translates everywhere.</p>
-        </li>
-        <li>
-          <span class="flow__step">Step 04</span>
-          <h3>Walk out with it</h3>
-          <p>DSP-ready files, metadata sorted, artwork specs and a plan for the drop.</p>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -313,8 +291,10 @@
             <li>Exclusive beat included</li>
             <li>Full mix included</li>
             <li>Master included</li>
-            <li>Hours scheduled directly with Cannis</li>
+            <li>Hours booked on your member calendar</li>
           </ul>
+          <!-- TODO: swap in the GoHighLevel membership payment link once Stripe is
+               connected in the Cannis Rojo sub-account (Payments > Integrations). -->
           <a class="btn btn--primary btn--full" href="#contact">Ask about the membership</a>
         </div>
 
@@ -324,6 +304,100 @@
         Booked à la carte, 8 hours of recording plus a mix, a master and an exclusive beat
         runs $710. The membership is $300.
       </p>
+    </div>
+  </section>
+
+  <!-- ══════════ BOOKING ══════════ -->
+  <section class="section section--alt" id="booking">
+    <div class="wrap">
+      <p class="eyebrow"><i></i>Pick your time</p>
+      <h2 class="display">Book a <span>session.</span></h2>
+                    <p class="section__sub">Live availability straight from the calendar. Pick a slot and you'll get a confirmation by email. Sessions are booked in one-hour slots &mdash; need longer? Book back-to-back slots.</p>
+
+      <!-- Studio / mobile switch. Each option is its own GoHighLevel calendar
+           because the price differs: $45/hr in studio, $60/hr mobile. -->
+      <div class="bookmode" role="tablist" aria-label="Session type">
+        <button type="button" class="bookmode__btn is-on" role="tab" aria-selected="true"
+                aria-controls="cal-studio" data-cal="studio">
+          In studio <small>$45/hr</small>
+        </button>
+        <button type="button" class="bookmode__btn" role="tab" aria-selected="false"
+                aria-controls="cal-mobile" data-cal="mobile">
+          Mobile <small>$60/hr &middot; we come to you</small>
+        </button>
+      </div>
+
+      <!--
+        GoHighLevel booking calendar — "Studio Session"
+        Calendar ID: 6wA6t9G7vauPRiIvmwSR
+        Bookings create a contact in the Cannis Rojo Production CRM automatically.
+      -->
+      <div class="calendar" id="cal-studio" role="tabpanel">
+        <iframe
+          src="https://api.leadconnectorhq.com/widget/booking/6wA6t9G7vauPRiIvmwSR"
+          id="6wA6t9G7vauPRiIvmwSR_1759000000000"
+          data-layout='{"id":"INLINE"}'
+          data-trigger-type="alwaysShow"
+          data-activation-type="alwaysActivated"
+          data-deactivation-type="neverDeactivate"
+          data-form-name="Studio Session"
+          data-height="700"
+          data-layout-iframe-id="6wA6t9G7vauPRiIvmwSR_1759000000000"
+          data-form-id="6wA6t9G7vauPRiIvmwSR"
+          title="Book a studio session with Cannis Rojo Production"
+          scrolling="no"></iframe>
+      </div>
+
+      <!--
+        GoHighLevel booking calendar — "Mobile Session"
+        Calendar ID: IwoO2bC3MOPxoa8rOJ8E
+        Separate calendar because mobile is $60/hr, not $45. The booker supplies
+        their own address, which arrives on the appointment.
+      -->
+      <div class="calendar is-hidden" id="cal-mobile" role="tabpanel">
+        <iframe
+          src="https://api.leadconnectorhq.com/widget/booking/IwoO2bC3MOPxoa8rOJ8E"
+          id="IwoO2bC3MOPxoa8rOJ8E_1759000000001"
+          data-layout='{"id":"INLINE"}'
+          data-trigger-type="alwaysShow"
+          data-activation-type="alwaysActivated"
+          data-deactivation-type="neverDeactivate"
+          data-form-name="Mobile Session"
+          data-height="700"
+          data-layout-iframe-id="IwoO2bC3MOPxoa8rOJ8E_1759000000001"
+          data-form-id="IwoO2bC3MOPxoa8rOJ8E"
+          title="Book a mobile recording session with Cannis Rojo Production"
+          scrolling="no"></iframe>
+      </div>
+
+      <p class="note">
+        Members: your 8 monthly hours are booked on your own calendar, ask for the link.
+        Not loading? <a href="https://api.leadconnectorhq.com/widget/booking/6wA6t9G7vauPRiIvmwSR" target="_blank" rel="noopener">Open the studio calendar</a>
+        or <a href="https://api.leadconnectorhq.com/widget/booking/IwoO2bC3MOPxoa8rOJ8E" target="_blank" rel="noopener">the mobile one</a> in a new tab.
+      </p>
+      <!-- How a session actually runs. Lives here, next to the calendar. -->
+      <ol class="flow">
+        <li>
+          <span class="flow__step">Step 01</span>
+          <h3>Book the time</h3>
+          <p>Pick a slot on the calendar. You get a confirmation by email straight away.</p>
+        </li>
+        <li>
+          <span class="flow__step">Step 02</span>
+          <h3>Track it</h3>
+          <p>An engineer in the room with you. Comping, tuning and vocal production as you go.</p>
+        </li>
+        <li>
+          <span class="flow__step">Step 03</span>
+          <h3>Mix and master</h3>
+          <p>Two revision rounds standard, then a master that translates everywhere.</p>
+        </li>
+        <li>
+          <span class="flow__step">Step 04</span>
+          <h3>Walk out with it</h3>
+          <p>DSP-ready files, metadata sorted, artwork specs and a plan for the drop.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -346,13 +420,24 @@
           </ul>
         </div>
 
-        <div class="reach">
-          <p class="reach__title">Reach Cannis directly</p>
-          <p class="reach__sub">Tell him the project, the date you have in mind and whether it's in studio or mobile.</p>
-          <a class="btn btn--primary btn--full" href="tel:+17873618054">Call (787) 361-8054</a>
-          <a class="btn btn--ghost btn--full" href="sms:+17873618054">Send a text</a>
-          <a class="btn btn--ghost btn--full" href="mailto:jaesteva00@gmail.com?subject=Studio%20inquiry">Send an email</a>
-          <a class="btn btn--ghost btn--full" href="https://ig.me/m/canniswho" target="_blank" rel="noopener">DM on Instagram</a>
+        <!--
+          GoHighLevel form: "Studio Inquiry"  ·  Form ID: 4SjIXNN5GeWH5dBghIBS
+          Submissions create a contact in the CRM. Height is set by form_embed.js.
+        -->
+        <div class="formframe">
+          <iframe
+            src="https://api.leadconnectorhq.com/widget/form/4SjIXNN5GeWH5dBghIBS"
+            id="inline-4SjIXNN5GeWH5dBghIBS"
+            data-layout='{"id":"INLINE"}'
+            data-trigger-type="alwaysShow"
+            data-activation-type="alwaysActivated"
+            data-deactivation-type="neverDeactivate"
+            data-form-name="Studio Inquiry"
+            data-height="700"
+            data-layout-iframe-id="inline-4SjIXNN5GeWH5dBghIBS"
+            data-form-id="4SjIXNN5GeWH5dBghIBS"
+            title="Studio Inquiry"
+            scrolling="no"></iframe>
         </div>
       </div>
     </div>
@@ -372,6 +457,7 @@
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#membership">Membership</a>
+        <a href="#booking">Book</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -390,5 +476,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<!-- GoHighLevel widget resizer: auto-sizes the booking calendar and the inquiry form -->
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
 </html>
