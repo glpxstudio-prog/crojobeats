@@ -855,3 +855,8 @@ body.player-open{ padding-bottom:66px; }
      .bookmode{ flex-direction:column; }
      .bookmode__btn{ width:100%; }
 }
+
+/* ── Direct contact card (replaces the old embedded form) ───────────────── */
+.reach{ display:flex; flex-direction:column; gap:10px; padding:28px; border:1px solid var(--line-soft); border-radius:16px; background:var(--surface); align-self:start; }
+.reach__title{ margin:0; font-weight:700; font-size:1.1rem; }
+.reach__sub{ margin:0 0 8px; color:var(--muted); font-size:.92rem; }
