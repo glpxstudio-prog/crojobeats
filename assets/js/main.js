@@ -51,7 +51,7 @@
           'Phone: ' + (data.get('phone') || '') + '\n\n' +
           (data.get('message') || '');
         window.location.href =
-          'mailto:hello@crojobeats.com?subject=' +
+          'mailto:jaesteva00@gmail.com?subject=' +
           encodeURIComponent('New inquiry from crojobeats.com') +
           '&body=' + encodeURIComponent(body);
         status.textContent = 'Opening your email app…';
@@ -75,7 +75,7 @@
           status.className = 'form__status is-ok';
         })
         .catch(function () {
-          status.textContent = 'Something went wrong. Email hello@crojobeats.com instead.';
+          status.textContent = 'Something went wrong. Email jaesteva00@gmail.com instead.';
           status.className = 'form__status is-err';
         });
     });
