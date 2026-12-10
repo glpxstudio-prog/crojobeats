@@ -15,7 +15,7 @@ Static website for Cannis Rojo Production (Tampa, FL). Services, membership, ses
 | Mobile Session calendar | GoHighLevel | ID IwoO2bC3MOPxoa8rOJ8E. Same hours. Charges $60 upfront via Stripe. |
 | Member Session calendars | GoHighLevel | 1 hour: ID YTojuXKGGWagILvZah4F. 2 hours: `/widget/bookings/cannisrojo-member-2hr`. 4 hours: `/widget/bookings/cannisrojo-member-4hr` (both on api.leadconnectorhq.com). Not on the site; send members the links. |
 | Membership checkout | GoHighLevel payment link | ID 6b19cac447ce8354eedcc01b. $300/month or $69.23/week, buyer picks. Stripe (live). |
-| Member hour tracking | GoHighLevel workflow | "Member session counter + 8th booking alert". Each Member Session booking adds 1 to the contact field "Member Sessions This Month"; first booking in a new month resets it to 1 (field "Member Sessions Month" holds the month, e.g. 12-2026). At 8 or more, emails jaesteva00@gmail.com. Alerts only; does not block bookings. Copies "Member counter - 2 hour bookings" and "Member counter - 4 hour bookings" do the same for the 2- and 4-hour calendars, adding 2 or 4. |
+| Member hour tracking | GoHighLevel workflow | "Member session counter + 8th booking alert". Each Member Session booking adds 1 to the contact field "Member Sessions This Month"; first booking in a new month resets it to 1 (field "Member Sessions Month" holds the month, e.g. 12-2026). At 8 or more, emails jaesteva00@gmail.com. Alerts only; does not block bookings. Tested Dec 10 2026 with 1h + 2h + 4h test bookings: count went to 7, month 12-2026, and the 2-hour calendar hid the slot overlapping the 1-hour booking. The 8-hour email alert itself has not fired yet. Copies "Member counter - 2 hour bookings" and "Member counter - 4 hour bookings" do the same for the 2- and 4-hour calendars, adding 2 or 4. |
 | Contact form | GoHighLevel | "Studio Inquiry", ID 4SjIXNN5GeWH5dBghIBS. Submissions land in the CRM. |
 | Text / email buttons | Direct links | Footer: text (787) 361-8054, email jaesteva00@gmail.com. |
 | DNS | GoDaddy | A records to 185.199.108-111.153, `www` CNAME to `glpxstudio-prog.github.io`. |
@@ -41,7 +41,6 @@ Membership includes 8 hours of recording, an exclusive beat, a full mix and a ma
 |---|---|
 | Cannis's login | He signs in at app.gohighlevel.com with "Forgot password" and jaesteva00@gmail.com to set his password. |
 | Google Calendar sync | After logging in, Cannis connects his own Google account: profile icon → Profile → Calendar Settings / Connections → Google → link each calendar. Must be his Google sign-in. |
-| Test the hour counters | Book a 1-, 2- and 4-hour Member Session with a test contact and check "Member Sessions This Month" goes 1, 3, 7. Also check a 2-hour booking blocks the overlapping 1-hour slots. Not yet tested with real bookings. |
 
 ---
 
